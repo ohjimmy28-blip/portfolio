@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>05 Checking which fonts changed on customer websites since the last research</title>
+<title>05 Website Font Change Comparison Prototype and Audit Feature</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ h1,h2,h3,p{margin:0}
 
 <header style="max-width: 1199px; margin: 0 auto; padding: 80px 30px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px">
 <p style="font-size: 13px; font-weight: 500; color: #999999">Project 05</p>
-<h1 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(40px, 5.5vw, 62px); line-height: 1.02; letter-spacing: -0.05em; max-width: 980px">Checking which fonts changed on customer websites since the last research</h1>
+<h1 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(40px, 5.5vw, 62px); line-height: 1.02; letter-spacing: -0.05em; max-width: 980px">Website Font Change Comparison Prototype and Audit Feature</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 48px; font-size: 14px; line-height: 1.5"><div><p style="color: #999999; font-size: 13px">Company</p><p>Monotype</p></div><div><p style="color: #999999; font-size: 13px">Role</p><p>Solutions and Customer Support Consultant</p></div><div><p style="color: #999999; font-size: 13px">My part</p><p>Web comparison prototype and requirements</p></div></div>
 <p style="font-size: 20px; line-height: 1.55; letter-spacing: -0.2px; max-width: 860px">I built a prototype that compares the fonts on a customer's website with the results of past research. I demoed it to the Market Research team and engineers and handed over the code and comparison results. The development team then built a feature that lets users rerun the research from an account plan and compare it with the previous results.</p>
 <div style="display: flex; flex-direction: column; gap: 18px; padding: 24px; border: 1px solid #262626; border-radius: 20px"><p style="font-size: 13px; font-weight: 500; color: #999999">At a glance</p><div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px"><div style="flex: 1 1 180px; min-width: 0; background: #141414; border-radius: 15px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><p style="font-size: 12px; font-weight: 500; color: #999999">1 Prototype</p><p style="font-size: 15px; line-height: 1.5; color: #999999">Python compares the fonts recorded in the account plan with what the browser observes</p></div><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 16px; align-self: center; fill: none; stroke: #999999; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M6 3 L11 8 L6 13"></path></svg><div style="flex: 1 1 180px; min-width: 0; background: #141414; border-radius: 15px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><p style="font-size: 12px; font-weight: 500; color: #999999">2 Demo and handover</p><p style="font-size: 15px; line-height: 1.5; color: #999999">Demoed to Market Research and engineers, with the code and sample output</p></div><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 16px; align-self: center; fill: none; stroke: #999999; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M6 3 L11 8 L6 13"></path></svg><div style="flex: 1 1 180px; min-width: 0; background: #1c1c1c; border-radius: 15px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><p style="font-size: 12px; font-weight: 500; color: #999999">3 Product feature</p><p style="font-size: 15px; line-height: 1.5; color: #ffffff">Built by the development team as a Q3 priority, rerunning research on websites and Android apps and comparing it with past results</p></div></div></div>
@@ -44,32 +44,32 @@ h1,h2,h3,p{margin:0}
 
 <section style="max-width: 1199px; margin: 0 auto; padding: 64px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px; border-top: 1px solid #1a1a1a">
 <p style="font-size: 13px; font-weight: 500; color: #999999">1</p>
-<h2 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.04em; max-width: 900px">The question that comes up when you contact a customer again</h2>
+<h2 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.04em">The question that comes up when you contact a customer again</h2>
 <p style="font-size: 16px; line-height: 1.7; color: #d0d0d0; max-width: 820px">An account plan records which fonts a customer uses on which websites and apps. If you pick up a conversation with a customer that was researched in January, are the fonts in that research still on the customer's website months later? Before a sales rep could talk to a customer about font usage, they had to check that difference first.</p>
 </section>
 
 <section style="max-width: 1199px; margin: 0 auto; padding: 64px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px; border-top: 1px solid #1a1a1a">
 <p style="font-size: 13px; font-weight: 500; color: #999999">2</p>
-<h2 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.04em; max-width: 900px">Comparing past research with today's website</h2>
+<h2 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.04em">Comparing past research with today's website</h2>
 <p style="font-size: 16px; line-height: 1.7; color: #d0d0d0; max-width: 820px">I added a feature to <a href="en-02.html">Font Review Builder</a>, the tool we use to prepare brand reviews, that checks how font usage on a web page has changed. The Python prototype compared the fonts recorded in the account plan against what the browser observed. It showed which fonts the page specified, which font files the browser requested and which fonts were actually rendered on screen.</p>
 <p style="font-size: 16px; line-height: 1.7; color: #d0d0d0; max-width: 820px"><span style="display: inline-block; padding: 3px 8px; border-radius: 6px; background: #1c1c1c; color: #ffffff; font-size: 13px; margin-right: 8px">Hypothetical example</span>Say font A, found in the last research, no longer appears and font B shows up for the first time. The rep can look at the comparison and the screenshot for that page and ask the customer, "Did you recently change the typeface on this page?" Why the customer made the change is something to find out in the conversation that follows.</p>
 </section>
 
 <section style="max-width: 1199px; margin: 0 auto; padding: 64px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px; border-top: 1px solid #1a1a1a">
 <p style="font-size: 13px; font-weight: 500; color: #999999">3</p>
-<h2 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.04em; max-width: 900px">What I handed over for the development team to review</h2>
+<h2 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.04em">What I handed over for the development team to review</h2>
 <p style="font-size: 16px; line-height: 1.7; color: #d0d0d0; max-width: 820px">After the first demo, the US Pre-Sales team lead suggested introducing the feature to the Market Research team as well. I demoed the prototype to a researcher and an engineer, then handed over the Python code, a document explaining how it works, the account plans used as input and sample output. The development team looked at whether the same comparison could be applied across many customers.</p>
 </section>
 
 <section style="max-width: 1199px; margin: 0 auto; padding: 64px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px; border-top: 1px solid #1a1a1a">
 <p style="font-size: 13px; font-weight: 500; color: #999999">4</p>
-<h2 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.04em; max-width: 900px">From a working prototype to an internal system feature</h2>
+<h2 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.04em">From a working prototype to an internal system feature</h2>
 <p style="font-size: 16px; line-height: 1.7; color: #d0d0d0; max-width: 820px">The development team made this a Q3 priority. They built it to rerun research on websites and Android apps from an account plan and compare the results with the previous research, then demoed the finished feature to the relevant teams.</p>
 <p style="font-size: 16px; line-height: 1.7; color: #d0d0d0; max-width: 820px">In the released tool, a user enters an account plan link and sees the fonts currently found, the fonts newly found or no longer observed since the last research, and whether each font is Monotype intellectual property. My part was building the web comparison prototype and explaining which changes and evidence the tool needed to show. The development team built and released it in the internal system.</p>
 </section>
 
 <div style="max-width: 1199px; margin: 0 auto; padding: 48px 30px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 12px; border-top: 1px solid #1a1a1a">
-<a href="en-04.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 100px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500">Previous: 04 Tracing the blank cells in 97 customer research files</a>
+<a href="en-04.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 100px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500">Previous: 04 Audit Data Gap Analysis and Account List Standardization</a>
 <a href="en.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 100px; background: #ffffff; color: #000000; font-size: 14px; font-weight: 500">All projects</a>
 </div>
 </div>
