@@ -17,6 +17,8 @@ h1,h2,h3,p{margin:0}
 .t thead th{font-weight:700;color:#ffffff;border-bottom:1px solid #262626}
 .t tbody td{border-bottom:1px solid #1a1a1a}
 .t tbody tr:last-child td{border-bottom:0}
+@media(max-width:809px){.np{display:none}}
+.flow-m{display:none}@media(max-width:809px){.flow-d{display:none}.flow-m{display:flex}}
 </style>
 </head>
 <body>
@@ -24,11 +26,11 @@ h1,h2,h3,p{margin:0}
 <nav style="max-width: 1199px; margin: 0 auto; min-height: 56px; padding: 8px 30px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px">
 <a href="en.html" style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: 20px; letter-spacing: -0.8px; color: #ffffff">Jimin Oh</a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 14px; font-weight: 500; letter-spacing: -0.14px">
-<a href="en-01.html" style="color: #999999">01 Customer dashboard</a>
-<a href="en-02.html" style="color: #ffffff">02 Font Review Builder</a>
-<a href="en-03.html" style="color: #999999">03 CV3 month-end billing</a>
-<a href="en-04.html" style="color: #999999">04 Research data gap analysis</a>
-<a href="en-05.html" style="color: #999999">05 Font change tracking</a>
+<a class="np" href="en-01.html" style="color: #999999">01 Customer dashboard</a>
+<a class="np" href="en-02.html" style="color: #ffffff">02 Font Review Builder</a>
+<a class="np" href="en-03.html" style="color: #999999">03 CV3 month-end billing</a>
+<a class="np" href="en-04.html" style="color: #999999">04 Research data gap analysis</a>
+<a class="np" href="en-05.html" style="color: #999999">05 Font change tracking</a>
 <a href="kr-02.html" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 15px; border-radius: 100px; background: #141414; color: #ffffff">한국어</a>
 </div>
 </nav>
@@ -43,7 +45,7 @@ h1,h2,h3,p{margin:0}
 </div>
 <p style="font-size: 20px; line-height: 1.55; letter-spacing: -0.2px; max-width: 860px">Before customer meetings, Sales uses a brand review: a presentation showing which fonts a customer uses on its websites and apps. Every time I prepared one, I captured the customer's websites one by one, tracked down app icons and laid them out in our company presentation template. I built Font Review Builder to automate that work and released it officially to the team. About 14 people in 8 countries use it now, and I handle its updates and maintenance.</p>
 <div style="display: flex; flex-direction: column; gap: 18px; padding: 24px; border: 1px solid #262626; border-radius: 20px"><p style="font-size: 13px; font-weight: 500; color: #999999">At a glance</p><div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px"><div style="flex: 1 1 220px; min-width: 0; background: #141414; border-radius: 15px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 13px; font-weight: 700; color: #ffffff">Decided by people</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: #d0d0d0"><li>Which brands and cases to cover</li><li>What the web and app differences mean</li><li>The message and the order of the presentation</li></ul></div><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 16px; align-self: center; fill: none; stroke: #999999; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M6 3 L11 8 L6 13"></path></svg><div style="flex: 1 1 220px; min-width: 0; background: #141414; border-radius: 15px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 13px; font-weight: 700; color: #ffffff">Handled by the tool</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: #d0d0d0"><li>Capturing web pages and checking displayed fonts</li><li>Collecting and saving app icons</li><li>Placing images in the existing PowerPoint template</li></ul></div><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 16px; align-self: center; fill: none; stroke: #999999; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M6 3 L11 8 L6 13"></path></svg><div style="flex: 1 1 200px; min-width: 0; background: #1c1c1c; border-radius: 15px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><p style="font-family: Geist, Inter, sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -1px">26 → 20.5 hrs</p><p style="font-size: 14px; line-height: 1.5; color: #999999">Average prep time per brand review (about 21% less)</p></div></div></div>
-<div style="background: #6a4cf5; border-radius: 30px; padding: 32px; display: flex; flex-wrap: wrap; gap: 30px 80px">
+<div style="background: #6a4cf5; border-radius: 30px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px 40px">
 <div><p style="font-family: Geist, Inter, sans-serif; font-size: 62px; line-height: 1; letter-spacing: -3px">About 14</p><p style="font-size: 18px; margin-top: 12px">Colleagues using it in 8 countries</p></div>
 <div><p style="font-family: Geist, Inter, sans-serif; font-size: 62px; line-height: 1; letter-spacing: -3px">5.5 hrs</p><p style="font-size: 18px; margin-top: 12px">Saved on each brand review</p></div>
 </div>
@@ -52,7 +54,7 @@ h1,h2,h3,p{margin:0}
 <section style="max-width: 1199px; margin: 0 auto; padding: 64px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px; border-top: 1px solid #1a1a1a">
 <p style="font-family: Geist, Inter, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: #0099ff; margin-bottom: -16px">01</p>
 <h2 style="font-family: Geist, Inter, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.04em">What people decide and what the tool handles</h2>
-<p style="font-size: 16px; line-height: 1.7; color: #d0d0d0; max-width: 820px">A brand review is a presentation that shows how a customer uses fonts across its websites and apps, and where Monotype products could help. Each customer needs a different emphasis, so I first picked out notable cases from the research and proposed them to the sales rep. Once we had agreed on the direction, gathering the material and building the slides went much the same way every time.</p>
+<p style="font-size: 16px; line-height: 1.7; color: #d0d0d0; max-width: 820px">A brand review is a presentation that shows how a customer uses fonts across its websites and apps, and where Monotype products could help. Each customer needs a different emphasis, so I first picked out notable cases from the research and proposed them to the sales rep. Once we had agreed on the direction, gathering the material and building the slides went much the same way every time. So people keep the judgment calls, and the tool takes the repetitive part.</p>
 <div style="overflow-x: auto">
 <table class="t">
 <thead><tr><th scope="col" style="width: 50%">Decided by the person preparing</th><th scope="col" style="width: 50%">Handed to the tool</th></tr></thead>
@@ -86,7 +88,7 @@ h1,h2,h3,p{margin:0}
 <span style="padding: 8px 14px; border-radius: 6px; background: #141414; font-size: 14px">US</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px; max-width: 820px; font-size: 16px; line-height: 1.7; color: #d0d0d0">
-<p>About 14 colleagues across these eight countries use it, and it is officially released so anyone on the team who builds brand reviews can use it.</p>
+<p>It is officially released so anyone on the team who builds brand reviews can use it, and about 14 colleagues across these eight countries use it now.</p>
 <p>By the estimate of the EMEA team lead and a Senior Solutions Consultant, <b style="color: #ffffff">average prep time per brand review fell from 26 hours to 20.5 hours, saving 5.5 hours (about 21%) on each one.</b></p>
 </div>
 <a href="en-05.html" style="background: #141414; color: #ffffff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; max-width: 820px; text-decoration: none"><span style="font-size: 13px; font-weight: 500; color: #999999">What happened next</span><span style="font-size: 18px; font-weight: 700; line-height: 1.4">How a web font comparison built on this tool became a feature of the internal research system</span><span style="font-size: 14px; font-weight: 500; color: #0099ff">05 Website Font Change Comparison Prototype and Audit Feature</span></a>
