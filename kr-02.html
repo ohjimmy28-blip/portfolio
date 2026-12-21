@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>02 브랜드 리뷰 제작 자동화 도구(Font Review Builder) 구축 및 운영</title>
+<title>02 브랜드 리뷰 자동화 도구 개발 및 운영</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#090909;word-break:keep-all;overflow-wrap:break-word}
+body{margin:0;background:#090909;word-break:keep-all;overflow-wrap:anywhere}
 a{color:#0099ff;text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid #0099ff;outline-offset:2px}
 h1,h2,h3,p{margin:0}
@@ -19,8 +19,17 @@ h1,h2,h3,p{margin:0}
 .t tbody tr:last-child td{border-bottom:0}
 @media(max-width:809px){.np{display:none}}
 .flow-m{display:none}@media(max-width:809px){.flow-d{display:none}.flow-m{display:flex}}
-h1,h2,h3{text-wrap:balance}p,li,td,th,span{text-wrap:pretty}
-@media (max-width: 809px){br.d{display:none}}
+h1,h2,h3{text-wrap:balance;overflow-wrap:anywhere}p,li,td,th{text-wrap:pretty;overflow-wrap:anywhere}
+
+/* Korean copy should wrap at available word boundaries, not hand-inserted breaks. */
+header p,section p{min-width:0}
+.card>*{min-width:0}
+@media(max-width:480px){
+  body>div>nav,body>div>header,body>div>section,body>div>main,body>div>footer{padding-left:20px!important;padding-right:20px!important}
+  body>div>header{padding-top:56px!important;padding-bottom:48px!important}
+  .card{padding:20px!important;row-gap:16px!important}
+  .card h3{font-size:24px!important}
+}
 </style>
 </head>
 <body>
@@ -40,43 +49,43 @@ h1,h2,h3{text-wrap:balance}p,li,td,th,span{text-wrap:pretty}
 
 <header style="max-width: 1199px; margin: 0 auto; padding: 80px 30px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px">
 <p style="font-size: 13px; font-weight: 500; color: #999999">프로젝트 02</p>
-<h1 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(40px, 5.5vw, 62px); line-height: 1.1; letter-spacing: -0.035em; max-width: 960px">브랜드 리뷰 제작 자동화 도구<br class="d">(Font Review Builder) 구축 및 운영</h1>
+<h1 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(40px, 5.5vw, 62px); line-height: 1.1; letter-spacing: -0.035em; max-width: 960px">브랜드 리뷰 자동화 도구 개발 및 운영</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 48px; font-size: 14px; line-height: 1.5">
 <div><p style="color: #999999; font-size: 13px">회사</p><p>Monotype</p></div>
 <div><p style="color: #999999; font-size: 13px">역할</p><p>Solutions and Customer Support Consultant</p></div>
 <div><p style="color: #999999; font-size: 13px">사용 도구</p><p>Python, Playwright, python-pptx</p></div>
 </div>
-<p style="font-size: 20px; line-height: 1.65; letter-spacing: -0.2px; max-width: 1100px">영업팀의 고객 미팅에 쓰는 발표 자료(브랜드 리뷰)는 고객사가 웹사이트와 앱에 어떤 폰트를 쓰는지 보여주는 덱입니다. 이 자료를 준비할 때마다 고객사 웹사이트를 하나씩 캡처하고 앱 아이콘을 찾아 회사 발표 양식에 맞춰 배치해야 했습니다.<br>브랜드 리뷰 한 건을 준비하는 데 평균 26시간이 걸려, 이 반복 작업을 자동화한 Font Review Builder를 만들어 팀에 공식 배포했습니다.<br>현재 8개국에서 약 14명이 쓰고 있고, 업데이트와 유지보수는 제가 맡고 있습니다.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; max-width: 960px"><div style="border-top: 1px solid #262626; padding-top: 14px; display: flex; flex-direction: column; gap: 8px"><p style="font-size: 13px; font-weight: 700; color: #0099ff">내가 맡은 일</p><p style="font-size: 15px; line-height: 1.7; color: #d0d0d0">기획, 개발, 배포와 사용법 교육, 유지보수</p></div><div style="border-top: 1px solid #262626; padding-top: 14px; display: flex; flex-direction: column; gap: 8px"><p style="font-size: 13px; font-weight: 700; color: #999999">함께한 사람</p><p style="font-size: 15px; line-height: 1.7; color: #d0d0d0">다른 지역 동료들이 기능 추가를 요청했고, <br class="d">EMEA 지역 팀 리드와 시니어 솔루션 컨설턴트가 줄어든 시간을 산정</p></div></div>
-<div style="display: flex; flex-direction: column; gap: 18px; padding: 24px; border: 1px solid #262626; border-radius: 20px"><p style="font-size: 13px; font-weight: 500; color: #999999">한눈에 보기</p><div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px"><div style="flex: 1 1 220px; min-width: 0; background: #141414; border-radius: 15px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 13px; font-weight: 700; color: #ffffff">담당자가 판단</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: #d0d0d0"><li>다룰 브랜드와 사례 선정</li><li>웹과 앱에서 본 차이의 의미 해석</li><li>전달할 메시지와 발표 순서 결정</li></ul></div><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 16px; align-self: center; fill: none; stroke: #999999; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M6 3 L11 8 L6 13"></path></svg><div style="flex: 1 1 220px; min-width: 0; background: #141414; border-radius: 15px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 13px; font-weight: 700; color: #ffffff">도구가 처리</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: #d0d0d0"><li>웹페이지 캡처와 실제 표시 폰트 확인</li><li>앱 아이콘 수집과 저장</li><li>기존 PowerPoint 양식에 맞춰 이미지 배치</li></ul></div><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 16px; align-self: center; fill: none; stroke: #999999; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M6 3 L11 8 L6 13"></path></svg><div style="flex: 1 1 200px; min-width: 0; background: #1c1c1c; border-radius: 15px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -1px">26 → 20.5시간</p><p style="font-size: 14px; line-height: 1.5; color: #999999">브랜드 리뷰 한 건의 평균 준비 시간 <br class="d">(약 21% 단축)</p></div></div></div>
+<p style="font-size: 20px; line-height: 1.65; letter-spacing: -0.2px; max-width: 1100px">브랜드 리뷰는 고객사의 웹사이트와 앱에서 쓰는 폰트를 분석해 영업 미팅에 활용하는 발표 자료입니다. 웹사이트 캡처, 앱 아이콘 수집, PPT 장표 작성의 반복 작업을 줄이기 위해 Font Review Builder를 개발했습니다. 현재 8개국에서 약 14명이 사용하며, 업데이트와 유지보수도 제가 담당하고 있습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; max-width: 960px"><div style="border-top: 1px solid #262626; padding-top: 14px; display: flex; flex-direction: column; gap: 8px"><p style="font-size: 13px; font-weight: 700; color: #0099ff">담당 업무</p><p style="font-size: 15px; line-height: 1.7; color: #d0d0d0">기획·개발, 배포 및 사용법 교육, 유지보수</p></div><div style="border-top: 1px solid #262626; padding-top: 14px; display: flex; flex-direction: column; gap: 8px"><p style="font-size: 13px; font-weight: 700; color: #999999">협업 및 역할 분담</p><p style="font-size: 15px; line-height: 1.7; color: #d0d0d0">글로벌 팀 동료의 기능 요청 반영, EMEA 팀 리드와 시니어 솔루션 컨설턴트가 작업 시간 산정</p></div></div>
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 24px; border: 1px solid #262626; border-radius: 20px"><p style="font-size: 13px; font-weight: 500; color: #999999">프로젝트 요약</p><div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px"><div style="flex: 1 1 220px; min-width: 0; background: #141414; border-radius: 15px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 13px; font-weight: 700; color: #ffffff">담당자가 판단</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: #d0d0d0"><li>다룰 브랜드와 사례 선정</li><li>웹과 앱에서 본 차이의 의미 해석</li><li>전달할 메시지와 발표 순서 결정</li></ul></div><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 16px; align-self: center; fill: none; stroke: #999999; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M6 3 L11 8 L6 13"></path></svg><div style="flex: 1 1 220px; min-width: 0; background: #141414; border-radius: 15px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 13px; font-weight: 700; color: #ffffff">도구가 처리</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: #d0d0d0"><li>웹페이지 캡처와 실제 표시 폰트 확인</li><li>앱 아이콘 수집과 저장</li><li>기존 PowerPoint 양식에 맞춰 이미지 배치</li></ul></div><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: 0 0 16px; align-self: center; fill: none; stroke: #999999; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M6 3 L11 8 L6 13"></path></svg><div style="flex: 1 1 200px; min-width: 0; background: #1c1c1c; border-radius: 15px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; line-height: 1.1; letter-spacing: -1px">26 → 20.5시간</p><p style="font-size: 14px; line-height: 1.5; color: #999999">브랜드 리뷰 한 건의 평균 준비 시간 (약 21% 단축)</p></div></div></div>
 </header>
 
 <section style="max-width: 1199px; margin: 0 auto; padding: 64px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px; border-top: 1px solid #1a1a1a">
 <p style="font-family: Geist, Inter, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: #0099ff; margin-bottom: -16px">01</p>
-<h2 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.2; letter-spacing: -0.03em">사람이 정하는 일과 도구가 맡는 일</h2>
-<p style="font-size: 16px; line-height: 1.75; color: #d0d0d0; max-width: 1100px">브랜드 리뷰는 고객이 여러 웹사이트와 앱에 폰트를 어떻게 사용하는지 보여주고, 모노타입 제품이 어디에 도움이 될지 설명하는 발표 자료입니다.<br>고객별로 강조할 내용이 달라 저는 먼저 리서치 자료에서 주목할 사례를 추려 영업 담당자에게 제안했습니다.<br>함께 방향을 정하고 나면 자료를 모아 슬라이드를 만드는 과정은 매번 비슷했습니다.<br>기초 조사는 인도 리서치팀이 맡았는데, 인도에서 접속해 조사한 결과는 한국에서 보이는 화면과 다를 때가 많아 실제로 표시되는 폰트를 매번 다시 확인해야 했습니다.<br>그래서 판단은 사람이 하고, 반복되는 부분만 도구에 맡겼습니다.</p>
+<h2 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.2; letter-spacing: -0.03em">자동화 범위</h2>
+<p style="font-size: 16px; line-height: 1.75; color: #d0d0d0; max-width: 1100px">브랜드 리뷰는 고객이 여러 웹사이트와 앱에 폰트를 어떻게 사용하는지 보여주고, 모노타입 제품이 어디에 도움이 될지 설명하는 발표 자료입니다. 고객별로 강조할 내용이 달라 리서치 자료에서 주요 사례를 선정하고 영업 담당자와 발표 방향을 정했습니다. 이후 자료 수집과 장표 작성은 반복되는 작업이었습니다. 인도 리서치팀이 기초 조사를 담당했지만 접속 지역에 따라 웹사이트 표시 결과가 달라 실제 렌더링 폰트를 다시 확인해야 했습니다. 사례 선정과 결과 해석은 담당자가 직접 하고 자료 수집과 정리만 자동화했습니다.</p>
 <div style="overflow-x: auto">
 <table class="t">
-<thead><tr><th scope="col" style="width: 50%">담당자가 직접 판단하는 일</th><th scope="col" style="width: 50%">도구에 맡긴 일</th></tr></thead>
+<thead><tr><th scope="col" style="width: 50%">담당자 직접 판단</th><th scope="col" style="width: 50%">자동화한 작업</th></tr></thead>
 <tbody>
-<tr><td style="color: #ffffff">고객 미팅에서 다룰 브랜드와 사례 선정</td><td style="color: #999999">웹페이지 캡처와 실제 표시 폰트 확인</td></tr>
-<tr><td style="color: #ffffff">웹과 앱에서 관찰한 차이의 의미 해석</td><td style="color: #999999">앱 아이콘 수집과 저장</td></tr>
-<tr><td style="color: #ffffff">고객에게 전달할 메시지와 발표 순서 결정</td><td style="color: #999999">기존 PowerPoint 양식에 맞춰 이미지 배치</td></tr>
+<tr><td style="color: #ffffff">고객 미팅에서 다룰 브랜드와 사례 선정</td><td style="color: #999999">웹페이지 캡처와 실제 표시 폰트 확인</td></tr>
+<tr><td style="color: #ffffff">웹과 앱에서 관찰한 차이의 의미 해석</td><td style="color: #999999">앱 아이콘 수집과 저장</td></tr>
+<tr><td style="color: #ffffff">고객에게 전달할 메시지와 발표 순서 결정</td><td style="color: #999999">기존 PowerPoint 양식에 맞춰 이미지 배치</td></tr>
 </tbody>
 </table>
 </div>
-<p style="font-size: 16px; line-height: 1.75; color: #d0d0d0; max-width: 1100px">단순히 이미지를 저장하는 데서 끝내면 담당자가 장표마다 위치를 다시 맞춰야 합니다.<br>기존 발표 자료에 곧바로 넣을 수 있도록 이미지가 들어갈 위치를 계산하는 데 공을 들였습니다.</p>
+<p style="font-size: 16px; line-height: 1.75; color: #d0d0d0; max-width: 1100px">수집한 이미지를 저장하기만 하면 장표별 위치를 다시 맞춰야 하므로 기존 PPT 양식의 이미지 배치까지 자동화했습니다.</p>
 </section>
 
 <section style="max-width: 1199px; margin: 0 auto; padding: 64px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px; border-top: 1px solid #1a1a1a">
 <p style="font-family: Geist, Inter, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: #0099ff; margin-bottom: -16px">02</p>
-<h2 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.2; letter-spacing: -0.03em">다른 지역 동료의 요청과 도입 확대</h2>
+<h2 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.2; letter-spacing: -0.03em">글로벌 사용자 피드백 및 배포</h2>
 <div style="display: flex; flex-direction: column; gap: 18px; max-width: 1100px; font-size: 16px; line-height: 1.75; color: #d0d0d0">
-<p>처음에는 웹페이지 캡처와 사용 폰트 확인 기능을 구현했습니다.<br>직속 매니저에게 시연한 뒤 EMEA 지역 팀 리드에게도 소개했고, 아시아태평양 지역과의 합동 회의에서 동료들이 시험판을 사용했습니다.</p>
-<p>동료들은 웹페이지를 수집한 뒤에도 모바일 앱 아이콘을 일일이 찾아야 한다고 했습니다.<br>이 요청을 반영해 아이콘도 함께 저장하도록 바꿨습니다.<br>기존 팀원들에게 사용법을 교육하고 팀의 공식 자료 저장소에 등록했습니다.<br>시차가 있는 동료도 필요할 때 사용법을 찾아볼 수 있도록 사내 ChatGPT로 질의응답 봇을 만들어 공유했습니다.</p>
+<p>처음에는 웹페이지 캡처와 사용 폰트 확인 기능을 구현했습니다. 직속 매니저에게 시연한 뒤 EMEA 지역 팀 리드에게도 소개했고, 아시아태평양 지역과의 합동 회의에서 동료들이 시험판을 사용했습니다.</p>
+<p>동료들로부터 모바일 앱 아이콘을 따로 수집해야 한다는 피드백을 받아 앱 아이콘 저장 기능을 추가했습니다. 팀원에게 사용법을 교육하고 공식 자료 저장소에 등록했습니다. 다른 시간대의 동료도 사용법을 확인할 수 있도록 사내 ChatGPT로 질의응답 봇을 제작해 공유했습니다.</p>
 </div>
 
-<h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.6px; margin-top: 20px">도입 범위와 시간 절감</h3>
+<h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.6px; margin-top: 20px">도입 범위와 시간 절감</h3>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <span style="padding: 8px 14px; border-radius: 6px; background: #141414; font-size: 14px">독일</span>
 <span style="padding: 8px 14px; border-radius: 6px; background: #141414; font-size: 14px">스페인</span>
@@ -88,23 +97,23 @@ h1,h2,h3{text-wrap:balance}p,li,td,th,span{text-wrap:pretty}
 <span style="padding: 8px 14px; border-radius: 6px; background: #141414; font-size: 14px">미국</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px; max-width: 1100px; font-size: 16px; line-height: 1.75; color: #d0d0d0">
-<p>브랜드 리뷰를 만드는 팀원 누구나 쓸 수 있도록 공식 배포했고, 지금은 위 8개국의 동료 약 14명이 쓰고 있습니다.</p>
-<p>EMEA 지역 팀 리드와 시니어 솔루션 컨설턴트가 산정한 결과, 브랜드 리뷰 한 건의 평균 준비 시간은 <b style="color: #ffffff">26시간에서 20.5시간으로 건당 5.5시간<br class="d">(약 21%) 줄었습니다.</b></p>
+<p>브랜드 리뷰 담당자에게 공식 배포했으며, 현재 8개국에서 약 14명이 사용하고 있습니다.</p>
+<p>EMEA 지역 팀 리드와 시니어 솔루션 컨설턴트가 산정한 결과, 브랜드 리뷰 건당 평균 준비 시간이 <b style="color: #ffffff">26시간에서 20.5시간으로 5.5시간(약 21%) 단축되었습니다.</b></p>
 </div>
-<a href="kr-05.html" style="background: #141414; color: #ffffff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; max-width: 1100px; text-decoration: none"><span style="font-size: 13px; font-weight: 500; color: #999999">이어지는 이야기</span><span style="font-size: 18px; font-weight: 700; line-height: 1.4">이 도구에 붙인 웹 폰트 비교 기능이 사내 리서치 시스템의 정식 기능이 된 과정</span><span style="font-size: 14px; font-weight: 500; color: #0099ff">05 웹사이트 폰트 변경 이력 비교 프로토타입 및 리서치 기능 기획</span></a>
+<a href="kr-05.html" style="background: #141414; color: #ffffff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; max-width: 1100px; text-decoration: none"><span style="font-size: 13px; font-weight: 500; color: #999999">관련 프로젝트</span><span style="font-size: 18px; font-weight: 700; line-height: 1.4">웹 폰트 비교 기능의 사내 리서치 시스템 도입 과정</span><span style="font-size: 14px; font-weight: 500; color: #0099ff">05 웹사이트 폰트 비교 기능 기획 및 프로토타입 개발</span></a>
 </section>
 
 <section style="max-width: 1199px; margin: 0 auto; padding: 64px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px; border-top: 1px solid #1a1a1a">
 <p style="font-family: Geist, Inter, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: #0099ff; margin-bottom: -16px">03</p>
-<h2 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.2; letter-spacing: -0.03em">돌아보며</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px">
-<div style="background: #141414; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -0.4px">다시 한다면</p><p style="font-size: 15px; line-height: 1.7; color: #999999">만들기 전에 리서치팀이 실제로 어떻게 조사하는지부터 확인했다면, 필요 없는 기능을 먼저 걸러 내 개발 시간을 줄일 수 있었을 것입니다.<br>확인할 웹페이지가 많으면 한 번 돌리는 데 몇 시간씩 걸리는 문제도 있어, 다음 업데이트에서 대응할 계획입니다.</p></div>
+<h2 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.2; letter-spacing: -0.03em">보완할 점</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 15px">
+<div style="background: #141414; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -0.4px">다시 한다면</p><p style="font-size: 15px; line-height: 1.7; color: #999999">초기 기획 단계에서 리서치팀의 실제 조사 절차를 더 자세히 확인했다면 불필요한 기능을 줄일 수 있었을 것입니다. 웹페이지가 많을 경우 수집에 수시간이 걸리는 문제는 다음 업데이트에서 개선할 계획입니다.</p></div>
 </div>
 </section>
 
 <div style="max-width: 1199px; margin: 0 auto; padding: 48px 30px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 12px; border-top: 1px solid #1a1a1a">
-<a href="kr-01.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 100px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500">이전: 01 국내 고객사의 사용 현황을 모아 갱신과 추가 제안 시점을 선제적으로 파악</a>
-<a href="kr-03.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 100px; background: #ffffff; color: #000000; font-size: 14px; font-weight: 500">다음: 03 정산 조건을 접수할 때 기록해 월말 마감 시간 단축</a>
+<a href="kr-01.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 100px; background: #141414; color: #ffffff; font-size: 14px; font-weight: 500">이전: 01 고객 사용 데이터 통합 및 지원 대상 관리</a>
+<a href="kr-03.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 100px; background: #ffffff; color: #000000; font-size: 14px; font-weight: 500">다음: 03 광고 접수·정산 절차 개선 및 월말 마감 단축</a>
 </div>
 </div>
 </body>
