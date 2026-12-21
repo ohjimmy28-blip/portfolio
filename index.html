@@ -3,19 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오지민 포트폴리오</title>
+<title>오지민 포트폴리오</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&amp;family=Inter:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#090909;word-break:keep-all;overflow-wrap:break-word}
+body{margin:0;background:#090909;word-break:keep-all;overflow-wrap:anywhere}
 a{color:#0099ff;text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid #0099ff;outline-offset:2px}
 h1,h2,h3,p{margin:0}
 .card:hover{background:#1c1c1c !important;text-decoration:none}
 @media(max-width:809px){.np{display:none}}
 .flow-m{display:none}@media(max-width:809px){.flow-d{display:none}.flow-m{display:flex}}
-h1,h2,h3{text-wrap:balance}p,li,td,th,span{text-wrap:pretty}
-@media (max-width: 809px){br.d{display:none}}
+h1,h2,h3{text-wrap:balance;overflow-wrap:anywhere}p,li,td,th{text-wrap:pretty;overflow-wrap:anywhere}
+
+/* Korean copy should wrap at available word boundaries, not hand-inserted breaks. */
+header p,section p{min-width:0}
+.card>*{min-width:0}
+@media(max-width:480px){
+  body>div>nav,body>div>header,body>div>section,body>div>main,body>div>footer{padding-left:20px!important;padding-right:20px!important}
+  body>div>header{padding-top:56px!important;padding-bottom:48px!important}
+  .card{padding:20px!important;row-gap:16px!important}
+  .card h3{font-size:24px!important}
+}
 </style>
 </head>
 <body>
@@ -36,65 +45,65 @@ h1,h2,h3{text-wrap:balance}p,li,td,th,span{text-wrap:pretty}
 <header style="max-width: 1199px; margin: 0 auto; padding: 96px 30px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px">
 <p style="font-size: 13px; font-weight: 500; letter-spacing: -0.13px; color: #999999">Portfolio 2026</p>
 <h1 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(64px, 9vw, 110px); line-height: 0.9; letter-spacing: -0.05em">Jimin Oh</h1>
-<p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: clamp(26px, 3.4vw, 40px); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; max-width: 900px">반복되는 확인을 데이터와 도구로 줄입니다.</p>
+<p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: clamp(26px, 3.4vw, 40px); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; max-width: 900px">고객의 솔루션 도입과 운영을 지원합니다.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 30px 64px; align-items: flex-start">
 <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 20px">
 <p style="font-size: 24px; line-height: 1.3; letter-spacing: -0.3px">오지민</p>
 <div><p style="font-size: 13px; font-weight: 500; color: #999999">현재</p><p style="font-size: 16px; line-height: 1.5; margin-top: 4px">Monotype Solutions and Customer Support Consultant</p></div>
 </div>
-<p style="flex: 1 1 520px; font-size: 18px; line-height: 1.7; letter-spacing: -0.18px; color: #d0d0d0; width: 661px">광고 플랫폼에서 광고주 200곳 이상의 광고 집행을 맡으며, 고객과 담당자가 같은 정보를 반복해서 확인하는 지점을 봤습니다. 모노타입에서는 이런 확인을 줄이는 대시보드와 자동화 도구를 만들었고, 지금 국내 영업팀과 8개국 동료가 쓰고 있습니다.</p>
+<p style="flex: 1 1 520px; font-size: 18px; line-height: 1.7; letter-spacing: -0.18px; color: #d0d0d0; width: 661px">광고 플랫폼에서 광고주 200곳 이상의 광고 집행과 고객 지원을 담당했습니다. 현재 모노타입에서는 국내 고객사의 솔루션 도입과 제품 활용을 지원하고, 고객 데이터 분석 및 업무 자동화를 맡고 있습니다.</p>
 </div>
 </header>
 
 <section style="max-width: 1199px; margin: 0 auto; padding: 0 30px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px">
 <h2 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(36px, 5vw, 62px); line-height: 1.05; letter-spacing: -0.04em">프로젝트</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 15px">
 
 <a class="card" href="kr-01.html" style="background: #141414; color: #ffffff; border-radius: 20px; padding: 28px; display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 24px; align-content: start; text-decoration: none">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #999999"><span>01　Monotype</span><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid #333333; border-radius: 100px; color: #d0d0d0; font-size: 12px">고객 데이터</span><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid #333333; border-radius: 100px; color: #d0d0d0; font-size: 12px">지원 절차</span></div>
-<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">국내 고객사의 사용 현황을 모아 갱신과 추가 제안 시점을 선제적으로 파악</h3>
-<p style="font-size: 15px; line-height: 1.65; color: #999999">국내 고객사 96곳의 계약 정보와 제품 사용 현황을 한곳에 모았습니다. 어느 고객에게 왜 연락할지 먼저 제안하고, 영업 담당자가 진행 중인 대화를 고려해 의견을 남길 수 있도록 했습니다.</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">96곳</p><p style="font-size: 13px; color: #999999; margin-top: 4px">국내 고객사</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">4명</p><p style="font-size: 13px; color: #999999; margin-top: 4px">대시보드를 사용한 국내 영업 담당자</p></div></div>
+<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">고객 사용 데이터 통합 및 지원 대상 관리</h3>
+<p style="font-size: 15px; line-height: 1.65; color: #999999">국내 고객사 96곳의 계약 및 제품 사용 데이터를 통합했습니다. 고객별 사용 현황을 점검하고 영업팀과 연락 시점을 조율할 수 있는 대시보드를 구축했습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">96곳</p><p style="font-size: 13px; color: #999999; margin-top: 4px">국내 고객사</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">4명</p><p style="font-size: 13px; color: #999999; margin-top: 4px">국내 영업 담당자 전원</p></div></div>
 <span style="font-size: 14px; font-weight: 500; color: #0099ff">프로젝트 보기</span>
 </a>
 
 <a class="card" href="kr-02.html" style="background: #141414; color: #ffffff; border-radius: 20px; padding: 28px; display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 24px; align-content: start; text-decoration: none">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #999999"><span>02　Monotype</span><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid #333333; border-radius: 100px; color: #d0d0d0; font-size: 12px">자동화 도구</span></div>
-<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">브랜드 리뷰 제작 자동화 도구(Font Review Builder) 구축 및 운영</h3>
-<p style="font-size: 15px; line-height: 1.65; color: #999999">고객 미팅 준비 때마다 반복하던 웹사이트 캡처와 앱 아이콘 수집, 발표 양식 배치를 자동화했습니다. 팀에 공식 배포했고 업데이트와 유지보수를 맡고 있습니다.</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">약 14명</p><p style="font-size: 13px; color: #999999; margin-top: 4px">8개국 동료가 사용</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">5.5시간</p><p style="font-size: 13px; color: #999999; margin-top: 4px">브랜드 리뷰 한 건당 줄어든 시간</p></div></div>
+<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">브랜드 리뷰 자동화 도구 개발 및 운영</h3>
+<p style="font-size: 15px; line-height: 1.65; color: #999999">고객 미팅에 필요한 웹사이트 캡처, 앱 아이콘 수집, PPT 자료 작성을 자동화했습니다. Font Review Builder를 글로벌 팀에 배포하고 업데이트와 유지보수를 맡고 있습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">약 14명</p><p style="font-size: 13px; color: #999999; margin-top: 4px">8개국 동료가 사용</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">5.5시간</p><p style="font-size: 13px; color: #999999; margin-top: 4px">리포트 건당 절감 시간</p></div></div>
 <span style="font-size: 14px; font-weight: 500; color: #0099ff">프로젝트 보기</span>
 </a>
 
 <a class="card" href="kr-03.html" style="background: #141414; color: #ffffff; border-radius: 20px; padding: 28px; display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 24px; align-content: start; text-decoration: none">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #999999"><span>03　CV3</span><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid #333333; border-radius: 100px; color: #d0d0d0; font-size: 12px">프로세스 개선</span></div>
-<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">정산 조건을 접수할 때 기록해 월말 마감 시간 단축</h3>
-<p style="font-size: 15px; line-height: 1.65; color: #999999">월말 정산 때마다 거래 조건을 다시 묻지 않도록 고객마다 다른 대행수수료와 입금 방식을 광고 접수 단계부터 월별 집행 시트에 함께 남겼습니다. 경영지원팀은 이 시트로 1년 넘게 월말 정산을 진행했습니다.</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">1년+</p><p style="font-size: 13px; color: #999999; margin-top: 4px">이 시트로 월말 정산을 해 온 기간</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">약 2시간</p><p style="font-size: 13px; color: #999999; margin-top: 4px">바뀐 뒤 월말 마감에 걸린 시간</p></div></div>
+<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">광고 접수·정산 절차 개선 및 월말 마감 단축</h3>
+<p style="font-size: 15px; line-height: 1.65; color: #999999">광고 접수 단계에서 고객별 대행수수료와 입금 조건을 기록하도록 집행 시트를 개선했습니다. 경영지원팀은 이 시트를 활용해 1년 이상 월말 정산을 진행했습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">1년+</p><p style="font-size: 13px; color: #999999; margin-top: 4px">정산 시트 운영 기간</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">약 2시간</p><p style="font-size: 13px; color: #999999; margin-top: 4px">개선 후 월말 마감 시간</p></div></div>
 <span style="font-size: 14px; font-weight: 500; color: #0099ff">프로젝트 보기</span>
 </a>
 
 <a class="card" href="kr-04.html" style="background: #141414; color: #ffffff; border-radius: 20px; padding: 28px; display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 24px; align-content: start; text-decoration: none">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #999999"><span>04　Monotype</span><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid #333333; border-radius: 100px; color: #d0d0d0; font-size: 12px">데이터 품질</span></div>
-<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">고객 리서치 데이터 누락 원인 분석 및 기록 양식 개선 제안</h3>
-<p style="font-size: 15px; line-height: 1.65; color: #999999">고객 미팅을 준비하다 고객 리서치 자료에서 대표 브랜드의 앱이 빠진 것을 발견했습니다. 다른 계열사도 마찬가지인지 보려고 리서치 자료 97건을 모아 빈칸이 생긴 이유와 다음 담당자가 알아야 할 내용을 살펴봤습니다.</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">97건</p><p style="font-size: 13px; color: #999999; margin-top: 4px">모아서 살펴본 고객 리서치 자료</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">4,955행</p><p style="font-size: 13px; color: #999999; margin-top: 4px">하나씩 확인한 회사 목록</p></div></div>
+<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">고객 리서치 데이터 검증 및 기록 양식 개선 제안</h3>
+<p style="font-size: 15px; line-height: 1.65; color: #999999">고객 리서치 자료 97건을 분석해 데이터 미기재 사유와 실제 누락을 구분했습니다. 검증 결과를 다음 담당자가 확인할 수 있도록 기록 양식 개선안을 제안했습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">97건</p><p style="font-size: 13px; color: #999999; margin-top: 4px">분석한 고객 리서치 자료</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">4,955행</p><p style="font-size: 13px; color: #999999; margin-top: 4px">분석한 회사 목록</p></div></div>
 <span style="font-size: 14px; font-weight: 500; color: #0099ff">프로젝트 보기</span>
 </a>
 
 <a class="card" href="kr-05.html" style="background: #141414; color: #ffffff; border-radius: 20px; padding: 28px; display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 24px; align-content: start; text-decoration: none">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #999999"><span>05　Monotype</span><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid #333333; border-radius: 100px; color: #d0d0d0; font-size: 12px">프로토타입</span><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid #333333; border-radius: 100px; color: #d0d0d0; font-size: 12px">제품 개선</span></div>
-<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">웹사이트 폰트 변경 이력 비교 프로토타입 및 리서치 기능 기획</h3>
-<p style="font-size: 15px; line-height: 1.65; color: #999999">고객사 웹사이트의 폰트를 지난 리서치 결과와 비교하는 시제품을 만들어 리서치팀과 엔지니어에게 시연했습니다. 개발팀이 이를 사내 리서치 도구의 정식 기능으로 만들면서 리서치 자료를 다시 쓸 수 있는 기간이 늘었습니다.</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">3분기</p><p style="font-size: 13px; color: #999999; margin-top: 4px">개발팀이 우선순위로 정해 구현</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">6개월</p><p style="font-size: 13px; color: #999999; margin-top: 4px">다시 리서치하지 않고 쓰는 기간 (기존 3개월)</p></div></div>
+<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">웹사이트 폰트 비교 기능 기획 및 프로토타입 개발</h3>
+<p style="font-size: 15px; line-height: 1.65; color: #999999">고객사 웹사이트의 폰트 사용 현황을 이전 리서치 결과와 비교하는 프로토타입을 개발했습니다. 개발팀이 이를 정식 기능으로 구현하면서 리서치 자료의 재사용 기간이 연장되었습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">3분기</p><p style="font-size: 13px; color: #999999; margin-top: 4px">개발팀이 우선순위로 선정해 구현</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">6개월</p><p style="font-size: 13px; color: #999999; margin-top: 4px">자료 재사용 기간 (기존 3개월)</p></div></div>
 <span style="font-size: 14px; font-weight: 500; color: #0099ff">프로젝트 보기</span>
 </a>
 
 <a class="card" href="kr-06.html" style="background: #141414; color: #ffffff; border-radius: 20px; padding: 28px; display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 24px; align-content: start; text-decoration: none">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #999999"><span>06　CV3</span><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid #333333; border-radius: 100px; color: #d0d0d0; font-size: 12px">접수 프로세스</span><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid #333333; border-radius: 100px; color: #d0d0d0; font-size: 12px">셀프서브</span></div>
-<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">공용 메일로 받던 광고 신청을 상품별 접수 폼으로 전환</h3>
-<p style="font-size: 15px; line-height: 1.65; color: #999999">팀 공용 메일로 받던 광고 신청을 상품별 신청 폼으로 바꿨습니다. 광고주는 입력한 내용을 메일로 다시 받고, 팀은 Slack 채널에서 누가 처리했는지 바로 확인합니다.</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">20종+</p><p style="font-size: 13px; color: #999999; margin-top: 4px">상품마다 따로 만든 신청 폼</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">1년+</p><p style="font-size: 13px; color: #999999; margin-top: 4px">주요 접수 채널로 쓰인 기간</p></div></div>
+<h3 style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -0.9px">광고 접수를 상품별 신청 폼으로 전환</h3>
+<p style="font-size: 15px; line-height: 1.65; color: #999999">상품별 광고 신청 폼을 구축하고 접수 내용 저장, 확인 메일과 Slack 알림을 자동화했습니다. 담당자가 처리 여부를 확인할 수 있도록 운영 규칙도 정했습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start"><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">20종+</p><p style="font-size: 13px; color: #999999; margin-top: 4px">상품별 신청 폼</p></div><div><p style="font-family: Geist, Inter, 'Noto Sans KR', sans-serif; font-size: 32px; letter-spacing: -1px">1년+</p><p style="font-size: 13px; color: #999999; margin-top: 4px">주요 접수 채널 운영 기간</p></div></div>
 <span style="font-size: 14px; font-weight: 500; color: #0099ff">프로젝트 보기</span>
 </a>
 
